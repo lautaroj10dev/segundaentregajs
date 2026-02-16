@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Gastos Personales</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <div class="contenedor">
+        <header>
+            <h1>Calculadora de Gastos Personales</h1>
+            <p class="subtitulo">Controla tus gastos de manera fácil y rápida</p>
+        </header>
+
+        <main>
+            <section class="seccion formulario-section">
+                <h2>Agregar Nuevo Gasto</h2>
+                <form id="formularioGasto">
+                    <div class="grupo-inputs">
+                        <div class="input-group">
+                            <label for="descripcion">Descripción:</label>
+                            <input 
+                                type="text" 
+                                id="descripcion" 
+                                placeholder="Ej: Almuerzo en restaurante"
+                                required
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="categoria">Categoría:</label>
+                            <select id="categoria" required>
+                                <option value="">-- Selecciona una categoría --</option>
+                                <option value="Alimentación">Alimentación</option>
+                                <option value="Entretenimiento">Entretenimiento</option>
+                                <option value="Salud">Salud</option>
+                                <option value="Suplementos">Suplementos</option>
+                                <option value="Servicios">Servicios</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="monto">Monto ($):</label>
+                            <input 
+                                type="number" 
+                                id="monto" 
+                                placeholder="0.00"
+                                min="0"
+                                step="0.01"
+                                required
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="fecha">Fecha:</label>
+                            <input 
+                                type="date" 
+                                id="fecha"
+                                required
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="metodoPago">Método de Pago:</label>
+                            <select id="metodoPago" required>
+                                <option value="">-- Selecciona método --</option>
+                                <option value="Efectivo">Efectivo</option>
+                                <option value="Tarjeta">Tarjeta</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-agregar">
+                        Agregar Gasto
+                    </button>
+                </form>
+            </section>
+
+            <section class="seccion resumen-section">
+                <h2>Resumen de Gastos</h2>
+                
+                <div class="tarjetas-resumen">
+                    <div class="tarjeta tarjeta-total">
+                        <div class="tarjeta-icono">Total</div>
+                        <div class="tarjeta-contenido">
+                            <p class="tarjeta-label">Total de Gastos</p>
+                            <p class="tarjeta-valor">$<span id="totalGastos">0.00</span></p>
+                        </div>
+                    </div>
+
+                    <div class="tarjeta tarjeta-proyeccion">
+                        <div class="tarjeta-icono">Proyección</div>
+                        <div class="tarjeta-contenido">
+                            <p class="tarjeta-label">Próximo Mes (+1.5%)</p>
+                            <p class="tarjeta-valor">$<span id="gastosProximo">0.00</span></p>
+                        </div>
+                    </div>
+
+                    <div class="tarjeta tarjeta-maximo">
+                        <div class="tarjeta-icono">Máximo</div>
+                        <div class="tarjeta-contenido">
+                            <p class="tarjeta-label">Gasto Más Alto</p>
+                            <p class="tarjeta-valor">$<span id="gastoMaximo">0.00</span></p>
+                            <p class="tarjeta-detalle" id="detalleMaximo">--</p>
+                        </div>
+                    </div>
+
+                    <div class="tarjeta tarjeta-minimo">
+                        <div class="tarjeta-icono">Mínimo</div>
+                        <div class="tarjeta-contenido">
+                            <p class="tarjeta-label">Gasto Más Bajo</p>
+                            <p class="tarjeta-valor">$<span id="gastoMinimo">0.00</span></p>
+                            <p class="tarjeta-detalle" id="detalleMinimo">--</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="categorias-resumen">
+                    <h3>Gastos por Categoría</h3>
+                    <div class="tabla-categorias">
+                        <div class="categoria-item">
+                            <span class="categoria-nombre">Alimentación</span>
+                            <span class="categoria-monto">$<span id="gastosAlimentacion">0.00</span></span>
+                        </div>
+                        <div class="categoria-item">
+                            <span class="categoria-nombre">Entretenimiento</span>
+                            <span class="categoria-monto">$<span id="gastosEntretenimiento">0.00</span></span>
+                        </div>
+                        <div class="categoria-item">
+                            <span class="categoria-nombre">Suplementos</span>
+                            <span class="categoria-monto">$<span id="gastosSuplementos">0.00</span></span>
+                        </div>
+                        <div class="categoria-item">
+                            <span class="categoria-nombre">Servicios</span>
+                            <span class="categoria-monto">$<span id="gastosServicios">0.00</span></span>
+                        </div>
+                        <div class="categoria-item">
+                            <span class="categoria-nombre">Salud</span>
+                            <span class="categoria-monto">$<span id="gastosSalud">0.00</span></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="seccion gastos-section">
+                <h2>Historial de Gastos</h2>
+                
+                <div id="listaGastos" class="lista-gastos">
+                    <div class="vacio">
+                        <p>No hay gastos registrados. Comienza a agregar</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="seccion">
+                <button id="btnVaciar" class="btn btn-peligro">
+                    Vaciar Todos los Gastos
+                </button>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
